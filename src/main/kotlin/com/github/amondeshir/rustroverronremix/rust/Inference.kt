@@ -66,13 +66,14 @@ val PsiElement.ronToRustInferenceContext: InferenceResult
     get() = (this.containingFile as RONFile)
             .ronToRustInferenceContext
 
+// Names the inference walk did not reach (e.g. fields that parser error recovery wrapped in a dummy block while typing) have no inferred type.
 val RONObjectName.inference: TypeInferenceResult get() = ronToRustInferenceContext
-    .objects
-    .getValue(this)
+    .objects[this]
+    ?: TypeInferenceResult(emptyList(), emptyArray())
 
 val RONFieldName.inference: FieldInferenceResult get() = ronToRustInferenceContext
-    .fields
-    .getValue(this)
+    .fields[this]
+    ?: FieldInferenceResult(emptyList(), emptyArray())
 
 val RONFile.ronToRustInferenceContext: InferenceResult
     get() {
