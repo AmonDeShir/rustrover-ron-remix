@@ -2,4 +2,17 @@
     <extensions defaultExtensionNs="com.intellij">
         <psi.referenceContributor implementation="com.github.amondeshir.rustroverronremix.rust.RustReferenceContributor" language="RON"/>
     </extensions>
+    <!--
+      Registered here, after the Rust plugin, rather than in plugin.xml: the Rust plugin overrides "NewGroup" with
+      keep-content="true", and the platform keeps the replaced group, which would still hold this action (and so this
+      plugin's classloader) after a dynamic unload. Registering after the override adds it only to the live group.
+    -->
+    <actions>
+        <action id="com.github.amondeshir.rustroverronremix.ide.actions.RONCreateFile"
+                class="com.github.amondeshir.rustroverronremix.ide.actions.RONCreateFile"
+                text="RON File"
+                description="Create new RON file">
+            <add-to-group group-id="NewGroup" anchor="after" relative-to-action="NewFile"/>
+        </action>
+    </actions>
 </idea-plugin>
