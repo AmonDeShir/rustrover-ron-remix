@@ -165,9 +165,13 @@ jobs:
           distribution: zulu
           java-version: 25
 
+      # Restore the Gradle cache for Qodana's native project import
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
       # Run Qodana inspections
       - name: Qodana - Code Inspection
-        uses: JetBrains/qodana-action@v2024.2
+        uses: JetBrains/qodana-action@v2026.3.4
         with:
           cache-default-branch-only: true
 
