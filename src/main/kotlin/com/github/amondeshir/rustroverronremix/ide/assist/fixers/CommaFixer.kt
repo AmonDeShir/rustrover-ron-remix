@@ -19,7 +19,7 @@ class CommaFixer : SmartEnterProcessorWithFixers.Fixer<RONSmartEnterProcessor>()
         } else {
             element
         }
-        var errorElement: PsiErrorElement? = getFirstErrorAround(current)
+        val errorElement = getFirstErrorAround(current)
         if (errorElement != null) {
             val description = errorElement.errorDescription
             val expectedId = description.indexOf("expected")
