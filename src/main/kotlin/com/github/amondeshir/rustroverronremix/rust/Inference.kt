@@ -374,9 +374,8 @@ private class InferenceBuilder(
      */
     private fun RsType.unwrapNewTypes(): Set<RsType> = setOf(this) +
         if (this is RsTypeAdt) {
-            val item = this.item
-            when {
-                item is RsStructItem && item.expandedNamedFields.isEmpty() -> {
+            when (val item = this.item) {
+                is RsStructItem if item.expandedNamedFields.isEmpty() -> {
                     // extension: unwrap_newtypes
                     item.expandedFields
                         .singleOrNull()
@@ -387,7 +386,7 @@ private class InferenceBuilder(
                         ?.unwrapNewTypes()
                         ?: emptySet()
                 }
-                item == item.knownItems.Option -> {
+                item.knownItems.Option -> {
                     this.typeArguments
                         .single()
                         .substitute(this.typeParameterValues)
@@ -483,7 +482,9 @@ private class InferenceBuilder(
             val possibleFields = declarations.map { it.decl }
 
             val variants = inferredFields
-                .filter { it.name !in used || it.name in declarations.map { it.name } }
+                .filter { candidate ->
+                    candidate.name !in used || declarations.any { it.name == candidate.name }
+                }
                 .toTypedArray()
 
             fields[fieldName] = FieldInferenceResult(possibleFields, variants)

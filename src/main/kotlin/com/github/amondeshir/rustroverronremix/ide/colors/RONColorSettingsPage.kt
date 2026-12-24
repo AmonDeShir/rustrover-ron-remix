@@ -7,12 +7,12 @@ import com.intellij.openapi.options.colors.ColorSettingsPage
 
 class RONColorSettingsPage : ColorSettingsPage {
     private val attrs = RONColor
-        .values()
+        .entries
         .map { it.attributesDescriptor }
         .toTypedArray()
 
     private val annotatorTags = RONColor
-        .values()
+        .entries
         .associateBy({ it.humanName }, { it.textAttributesKey })
 
     override fun getAttributeDescriptors() = attrs
